@@ -1,11 +1,11 @@
-# Arif Hasan — Portfolio
+# Rahat Md Mahadi Hasan — Portfolio
 
-A motion-led personal portfolio for **Arif Hasan**, full-stack developer.
+A motion-led personal portfolio for **Rahat Md Mahadi Hasan**, full-stack developer.
 Dark, HUD/technical aesthetic with a real-time WebGL centerpiece, scroll-scrubbed
 storytelling, and a Firebase-backed CMS so every word and image is editable
 without a redeploy.
 
-### ▶ Live site: **https://arif-hasan.vercel.app**
+### ▶ Live site: **https://rahat-portfolio.vercel.app**
 
 > **This is a showcase, not the full source.** The complete project is private.
 > What's here is a curated set of components and documentation that demonstrate
@@ -67,5 +67,5 @@ larger private codebase and are not meant to compile on their own.
 
 ---
 
-© 2026 Arif Hasan. All rights reserved. This project is source-available for
+© 2026 Rahat Md Mahadi Hasan. All rights reserved. This project is source-available for
 viewing only — see [LICENSE](./LICENSE).
