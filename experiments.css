@@ -1,0 +1,105 @@
+/* Case-study diagrams share the accent colors and dot grid of the project index. */
+.exp-lab {
+  --exp-ink:#d2b6ff;
+  --exp-gap:clamp(20px,3vw,32px);
+  background:#08090d;
+  border:1px solid #282932;
+  border-radius:14px;
+  overflow:hidden;
+  color:#f8f8fa;
+}
+.exp-lab.exp-desk {--exp-ink:#ffc283}
+.exp-lab .exp-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  padding:var(--exp-gap) var(--exp-gap) 8px;
+}
+.exp-lab .exp-top small {color:var(--exp-ink);letter-spacing:.14em;font-size:11px}
+.exp-lab .exp-top h3 {font-size:clamp(19px,2.2vw,26px);margin:8px 0 0}
+.exp-lab button {
+  min-height:44px;
+  border:1px solid #3e3f48;
+  border-radius:30px;
+  padding:0 16px;
+  font-size:14px;
+  color:#ebe9ee;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.exp-lab button:hover {border-color:var(--exp-ink)}
+.exp-lab :focus-visible {outline-color:var(--exp-ink)}
+.exp-choices {display:flex;gap:7px}
+.exp-choices button[aria-pressed="true"] {background:var(--exp-ink);border-color:var(--exp-ink);color:#120d19}
+.exp-visual {
+  color:var(--exp-ink);
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--exp-ink) 11%,transparent),transparent);
+}
+.exp-visual:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(currentColor .9px,transparent 1.1px) center/12px 12px;
+  mask-image:radial-gradient(ellipse,#000,transparent 75%);
+  opacity:.23;
+}
+.exp-visual svg {display:block;width:100%}
+.exp-model .exp-visual {max-width:740px;margin:8px auto 12px}
+.exp-results {
+  border-top:1px solid #292a31;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:0 var(--exp-gap);
+  padding:24px 0 18px;
+  gap:14px;
+  font-variant-numeric:tabular-nums;
+}
+.exp-results div {display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.exp-results dt {color:#b4b5c0;font-size:14px;line-height:1.35}
+.exp-results dd {margin:0;color:var(--exp-ink);font:bold clamp(18px,2vw,26px)/1.15 Arial,sans-serif;letter-spacing:-.025em}
+.exp-lab p.exp-caption {margin:0;max-width:none;padding:0 var(--exp-gap) var(--exp-gap);font-size:14px;line-height:1.6;color:#b4b5c0}
+.exp-desk-body {display:grid;grid-template-columns:56% 1fr;align-items:center}
+.exp-desk .exp-visual {margin:0 0 8px}
+.exp-visual .exp-light {opacity:var(--exp-level);transition:opacity .1s}
+.exp-visual .exp-waves {opacity:0}
+.exp-alert .exp-waves {opacity:1}
+.exp-alert .exp-speaker {fill:#fff}
+.exp-standby .exp-screen {opacity:0}
+.exp-standby svg {opacity:.62}
+.exp-lab .exp-motion {display:flex;align-items:center;gap:14px}
+.exp-motion span {width:32px;height:18px;border-radius:20px;display:block;background:#65656d;padding:3px}
+.exp-motion span:before {content:"";display:block;background:#101014;width:12px;height:12px;border-radius:12px;transition:transform .2s}
+.exp-motion[aria-checked="true"] span {background:var(--exp-ink)}
+.exp-motion[aria-checked="true"] span:before {transform:translateX(14px)}
+.exp-sliders {display:grid;gap:20px;padding:16px var(--exp-gap) 8px}
+.exp-sliders label {display:block;min-width:0}
+.exp-sliders label>span {display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.exp-sliders label>span>span {font:15px monospace;color:var(--exp-ink)}
+.exp-sliders input {accent-color:var(--exp-ink);width:100%;margin:2px 0 0;height:40px;display:block;min-width:0;cursor:pointer}
+@media(max-width:740px){
+  .exp-desk-body {grid-template-columns:auto}
+  .exp-desk .exp-visual {width:min(100%,375px);margin:auto}
+  .exp-sliders {padding-block:8px 14px;gap:10px}
+  .exp-choices {width:100%}
+  .exp-choices button {padding:0 6px;flex:1}
+  .exp-results {padding-block:18px;gap:8px}
+  .exp-results dt {font-size:12px}
+  .exp-results dd {font-size:clamp(14px,3.65vw,20px)}
+  .exp-lab p.exp-caption {font-size:13px}
+  .exp-model .exp-visual {margin:14px 0}
+}
+@media(max-width:460px){
+  .exp-lab {--exp-gap:16px}
+  .exp-lab button {font-size:13px}
+  .exp-results {grid-template-columns:1.05fr .88fr 1.17fr}
+  .exp-results dd {font-size:clamp(12px,3.55vw,16px)}
+}
+@media(max-width:360px){
+  .exp-results {display:flex;flex-direction:column;gap:12px}
+  .exp-results div {flex-direction:row;align-items:baseline}
+  .exp-results dd {font-size:14px}
+}

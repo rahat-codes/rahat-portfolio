@@ -1,0 +1,67 @@
+/* Project exhibits inherit the blue and mint isometric palettes. */
+.campus-demo {
+  --ink:#8cbdff;
+  --glow:#17345a80;
+  --inset:clamp(18px,3vw,32px);
+  color:white;
+  background:#07090d;
+  border:1px solid #252b35;
+  border-radius:14px;
+  overflow:hidden;
+}
+.cd-campus {--ink:#73e7c8;--glow:#124b4780}
+.cd-top {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px var(--inset);border-bottom:1px solid #ffffff18}
+.campus-demo .cd-top small,.campus-demo .cd-panel small {color:var(--ink);font-size:11px;letter-spacing:.1em}
+.cd-reset {font-size:13px;color:#c7d4e0;min-height:40px;white-space:nowrap}
+.cd-reset:hover,.cd-closure:hover {color:var(--ink)}
+.cd-body {display:grid;grid-template-columns:53% 47%;align-items:center}
+.cd-scene {
+  align-self:stretch;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle,#a1c0ed1c .9px,transparent 1.2px) 50% 50%/14px 14px,
+    radial-gradient(ellipse,var(--glow),transparent 70%);
+}
+.cd-qr .drawing {border:0;background:none;border-radius:0;width:100%}
+.cd-qr[data-state=ok] .drawing {color:#77e7c8}
+.cd-qr:is([data-state=duplicate],[data-state=expired]) .drawing {color:#ffbb84}
+.cd-map svg {width:95%;margin-block:20px;color:var(--ink)}
+.cd-map text {font:600 24px Arial,"Malgun Gothic",sans-serif;stroke:none;text-anchor:middle}
+.cd-line {filter:drop-shadow(0 0 5px #5aefcc90)}
+@media (prefers-reduced-motion:no-preference) {
+  .cd-line {stroke-dasharray:1;animation:cd-path .42s ease-out}
+  .cd-qr .drawing {transition:color .2s}
+}
+@keyframes cd-path {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cd-panel {padding:var(--inset);padding-left:clamp(12px,1.8vw,20px)}
+.campus-demo .cd-panel h3 {font-size:clamp(23px,2.3vw,30px);margin:12px 0 0}
+.campus-demo .cd-panel p {font-size:15px;line-height:1.55;color:#bcc4d2;margin:10px 0 18px}
+.cd-actions {display:flex;flex-wrap:wrap;gap:7px}
+.cd-actions button {
+  border:1px solid #ffffff42;
+  border-radius:24px;
+  padding:9px 14px;
+  font-size:14px;
+  font-weight:600;
+  min-height:42px;
+}
+.cd-actions button:hover {border-color:var(--ink)}
+.cd-actions :is(.cd-primary,[aria-pressed=true]) {background:var(--ink);border-color:var(--ink);color:#05080c}
+.cd-closure {display:flex;align-items:center;gap:9px;font-size:14px;min-height:44px;width:max-content;max-width:100%;margin-top:3px}
+.cd-closure input {width:17px;height:17px;accent-color:var(--ink);margin:0}
+.cd-route,.cd-count {display:block;font:13px/1.5 Consolas,monospace;color:var(--ink);border-top:1px solid #ffffff22;padding-top:14px}
+.cd-count {margin-bottom:20px}
+.cd-route {margin-top:6px}
+@media(max-width:790px) {
+  .cd-body {grid-template-columns:100%}
+  .cd-panel {padding:0 var(--inset) 24px}
+  .cd-scene {padding-block:12px}
+  .cd-map svg {width:min(97%,425px);margin:0}
+  .cd-qr .drawing {width:min(100%,410px)}
+  .cd-actions button {font-size:13px;padding:8px 12px}
+}
+@media(max-width:370px) {
+  .cd-actions button {padding:8px 10px}
+  .campus-demo .cd-top small {letter-spacing:.03em}
+}
