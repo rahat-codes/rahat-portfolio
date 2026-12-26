@@ -111,7 +111,7 @@ function bindMotion(main){
       target.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:630,easing:'cubic-bezier(.2,.8,.2,1)'})
       reveals.unobserve(target)
     }),{threshold:.06})
-    main.querySelectorAll('.split,.skill-map,.circuit details,.study,.feature,.case-body,.case-hero .drawing,.socials').forEach(el=>reveals.observe(el))
+    main.querySelectorAll('.split,.skill-map,.circuit details,.study,.feature,.case-hero .drawing,.socials').forEach(el=>reveals.observe(el))
     signal.addEventListener('abort',()=>reveals.disconnect())
   }
   refresh()
@@ -146,8 +146,29 @@ function activateBoard(board,signal){
   function show(index){
     current=(index+cards.length)%cards.length
     const card=cards[current]
-    modal.querySelector('section').innerHTML=card.innerHTML
-    modal.querySelector('a').hidden=card.dataset.id!=='0'
+    const certificate=Boolean(card.dataset.certificate)
+    const detail=modal.querySelector('section')
+    modal.classList.toggle('has-document',certificate)
+    if(certificate){
+      const figure=document.createElement('figure')
+      figure.className='certificate'
+      const img=document.createElement('img')
+      img.src=card.dataset.certificate
+      img.alt=(card.querySelector('.paper-front b, .award b')?.textContent||'Achievement')+' certificate'
+      img.loading='eager'
+      const caption=document.createElement('figcaption')
+      caption.textContent=card.querySelector('.award b')?.textContent||'Certificate'
+      figure.append(img,caption)
+      detail.replaceChildren(figure)
+    }else if(card.dataset.id==='0'){
+      detail.replaceChildren(board.querySelector('#award-document').content.cloneNode(true))
+      modal.classList.add('has-document')
+    }else detail.innerHTML=card.innerHTML
+    const original=modal.querySelector('.paper-original')
+    original.hidden=!card.dataset.pdf
+    if(card.dataset.pdf)original.href=card.dataset.pdf
+    modal.querySelector('.paper-study').hidden=card.dataset.id!=='0'
+    modal.scrollTop=0
     if(!modal.open)modal.showModal()
   }
   cards.forEach((card,i)=>card.onclick=e=>{if(!moved||!e.detail)show(i)})
@@ -183,8 +204,9 @@ function activateBoard(board,signal){
   signal.addEventListener('abort',()=>clearInterval(timer))
 }
 function jumpToPart(){
-  const route=location.hash.slice(1)
-  if(['career','contact','intro'].includes(route))document.getElementById(route)?.scrollIntoView()
+  const route=location.hash.slice(1)||document.body.dataset.page
+  if(/^demo-[1-9]\d*$/.test(route))document.querySelector('.banner')?.scrollIntoView()
+  if(['career','community','contact','intro'].includes(route))document.getElementById(route)?.scrollIntoView()
 }
 
 // One field across all routes. Its listener stays independent of the robot's drag handler.

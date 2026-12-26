@@ -1,0 +1,44 @@
+/* Moto Travel, a playable one-kilometre ride for the project page and lab. */
+.mt-game {
+  --ride:#ffbb50;
+  color:#f2f3f6;
+  background:#07090e;
+  border:1px solid #292a34;
+  border-radius:14px;
+  overflow:hidden;
+  --gap:clamp(12px,2.4vw,22px);
+}
+.mt-dash,.mt-info,.mt-controls,.mt-help {margin-inline:var(--gap)}
+.mt-dash,.mt-info {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 0}
+.mt-dash {font:12px Consolas,monospace;color:#b3b8c8}
+.mt-game .mt-dash small {margin-right:auto;color:var(--ride);letter-spacing:.1em}
+.mt-dash b {display:inline-block;min-width:3ch;text-align:right;font-size:16px;color:white}
+.mt-dash span:last-child b {min-width:4ch}
+.mt-screen {position:relative;background:#19152c}
+.mt-screen .mt-view {display:block;width:100%;color:var(--ride);max-height:56svh}
+.mt-art .mt-view {background:#19152c}
+.mt-progress {position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--ride);transform-origin:left;transform:scaleX(0)}
+.mt-info {justify-content:space-between;font-size:14px}
+.mt-info label {font-size:13px;color:#b4b7bf}
+.mt-info select {margin-left:4px;font-size:14px;min-height:36px;padding:6px 8px;border-radius:7px;border:1px solid #474756;background:#12131a;color:white;color-scheme:dark}
+.mt-info select:disabled {opacity:.7}
+.mt-info span {color:var(--ride);font-weight:bold}
+.mt-controls {display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;gap:8px}
+.mt-controls button {border-radius:26px;border:1px solid #434657;min-height:46px;font-size:22px;touch-action:manipulation}
+.mt-controls button[disabled] {opacity:.47}
+.mt-controls button:is(:hover,:active):enabled {border-color:var(--ride)}
+.mt-controls button:active:enabled {transform:scale(.96)}
+.mt-controls [data-action=play] {background:var(--ride);color:#0b0c16;font-weight:700;font-size:15px;border-color:transparent}
+.mt-game .mt-help {font-size:14px;line-height:1.55;color:#b6b9c6;margin-block:14px 18px}
+@media(max-width:600px){
+  .mt-info {padding:10px 0;display:grid;grid-template-columns:1fr;gap:4px}
+  .mt-info label {display:flex;align-items:center;gap:8px}
+  .mt-info select {flex:1}
+  .mt-controls {gap:5px}
+  .mt-controls button {min-height:42px}
+  .mt-controls [data-action=play] {font-size:13px}
+  .mt-game .mt-help {font-size:13px}
+  .mt-game .mt-dash small {font-size:10px;letter-spacing:.03em}
+  .mt-dash {gap:5px;font-size:11px}
+  .mt-dash b {font-size:13px}
+}
